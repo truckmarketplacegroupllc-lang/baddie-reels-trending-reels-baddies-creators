@@ -7,23 +7,26 @@ const HERO_ART =
 
 // The hero's visual column: the real featured reel when the feed has one, and
 // the site's own artwork when it does not. Nothing here pretends to be a
-// creator who does not exist.
+// creator who does not exist. The tilted sticker is a label for the card, not a
+// ranking or a number.
 export default function ReelsTvHomeHeroVisual({ reel, onOpen }) {
   if (reel) {
     return (
-      <div className="rtvh-hero-visual">
+      <div className="rtvh-hero-visual rtvh-hero-visual-tilt">
         <ReelsTvFeaturedReel reel={reel} onOpen={onOpen} />
+        <span className="rtvh-sticker" aria-hidden="true">Tap to watch ▶</span>
       </div>
     );
   }
 
   return (
-    <div className="rtvh-hero-visual">
+    <div className="rtvh-hero-visual rtvh-hero-visual-tilt">
       <div className="rtvh-hero-art">
         <Image src={HERO_ART} alt="BaddieReels artwork" fittingType="fill" className="rtvh-hero-art-img" />
         <span className="rtvh-hero-art-shade" aria-hidden="true" />
         <p className="rtvh-hero-art-label">BaddieReels.tv</p>
       </div>
+      <span className="rtvh-sticker rtvh-sticker-pink" aria-hidden="true">Coming up</span>
     </div>
   );
 }

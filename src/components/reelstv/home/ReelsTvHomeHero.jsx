@@ -2,19 +2,36 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { Play, UserPlus } from "lucide-react";
 
-// The first screen's copy: what this is, the two ways in. The visual that sits
-// beside it is the real featured reel (or brand artwork when the feed is empty).
-export default function ReelsTvHomeHero({ signedIn }) {
+function formatCount(value) {
+  const n = Number(value);
+  if (!Number.isFinite(n) || n <= 0) return null;
+  return new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(n);
+}
+
+// The first screen's copy: what this is, the two ways in, and the real numbers
+// behind it. Every stat is counted from published reels and approved creators
+// that opted into discovery; a stat with nothing behind it is left out.
+export default function ReelsTvHomeHero({ signedIn, reels = 0, creators = 0, live = true }) {
+  const stats = [];
+  if (live) {
+    const reelCount = formatCount(reels);
+    const creatorCount = formatCount(creators);
+    if (reelCount) stats.push({ value: reelCount, label: "Reels to watch" });
+    if (creatorCount) stats.push({ value: creatorCount, label: "Creators" });
+  }
+  stats.push({ value: "Free", label: "To watch · no account", accent: true });
+
   return (
     <div className="rtvh-hero-text">
       <p className="rtvh-eyebrow">The home for women creators</p>
       <h1 className="rtvh-h1">
-        Where all the <span>baddies</span> at?
+        <span className="rtvh-h1-line">Where all the</span>
+        <span className="rtvh-h1-line rtvh-h1-pop">baddies at?</span>
       </h1>
       <p className="rtvh-h1-sub">Reels. Profiles. One tap.</p>
       <p className="rtvh-lead">
-        BaddieReels connects women creators of every background through one BaddieLink profile: real
-        reels, your links, your shop and your tap card, all behind one link, one scan, one tap.
+        Real reels from women creators of every background, with a BaddieLink profile behind every
+        one: your links, your shop and your tap card, all on one link, one scan, one tap.
       </p>
       <div className="rtvh-ctas">
         <Link to="/reels" className="rtvh-btn rtvh-btn-primary">
@@ -24,7 +41,18 @@ export default function ReelsTvHomeHero({ signedIn }) {
           <UserPlus size={15} aria-hidden="true" /> Create profile
         </Link>
       </div>
-      <p className="rtvh-hero-note">Free to watch, no account needed.</p>
+
+      <dl className="rtvh-hero-stats">
+        {stats.map((stat) => (
+          <div key={stat.label} className={stat.accent ? "rtvh-stat rtvh-stat-accent" : "rtvh-stat"}>
+            <dt className="sr-only">{stat.label}</dt>
+            <dd>
+              <span className="rtvh-stat-value">{stat.value}</span>
+              <span className="rtvh-stat-label" aria-hidden="true">{stat.label}</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
     </div>
   );
 }

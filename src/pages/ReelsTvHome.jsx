@@ -13,6 +13,8 @@ import ReelsTvHomeHeroVisual from "@/components/reelstv/home/ReelsTvHomeHeroVisu
 import ReelsTvHomePillars from "@/components/reelstv/home/ReelsTvHomePillars";
 import ReelsTvHomeDiscovery from "@/components/reelstv/home/ReelsTvHomeDiscovery";
 import ReelsTvHomeFooterCta from "@/components/reelstv/home/ReelsTvHomeFooterCta";
+import ReelsTvHomeTicker from "@/components/reelstv/home/ReelsTvHomeTicker";
+import ReelsTvHomeChannels from "@/components/reelstv/home/ReelsTvHomeChannels";
 import { chipLabel } from "@/components/reelstv/home/ReelsTvHomeChips";
 import ReelsTvReelGrid from "@/components/reelstv/home/ReelsTvReelGrid";
 import ReelsTvCreatorStrip from "@/components/reelstv/home/ReelsTvCreatorStrip";
@@ -20,6 +22,7 @@ import ReelsTvAboutSection from "@/components/reelstv/home/ReelsTvAboutSection";
 import ReelsTvHomeBottomNav from "@/components/reelstv/home/ReelsTvHomeBottomNav";
 import "@/components/reelstv/reelstv.css";
 import "@/components/reelstv/home/reelstv-home.css";
+import "@/components/reelstv/home/reelstv-home-bold.css";
 
 const TITLE = "BaddieReels.tv | Where All The Baddies At";
 const DESCRIPTION =
@@ -190,7 +193,12 @@ export default function ReelsTvHome() {
 
         <main className="rtvh-main">
           <div className={defaultView ? "rtvh-hero-grid" : "rtvh-hero-grid rtvh-hero-grid-solo"}>
-            <ReelsTvHomeHero signedIn={!!user} />
+            <ReelsTvHomeHero
+              signedIn={!!user}
+              reels={data?.live ? allReels.length : 0}
+              creators={data?.live ? roster.length : 0}
+              live={data ? data.live !== false : false}
+            />
             {defaultView && (
               <ReelsTvHomeHeroVisual
                 reel={featuredReel}
@@ -198,6 +206,10 @@ export default function ReelsTvHome() {
               />
             )}
           </div>
+
+          <ReelsTvHomeTicker reels={data?.live ? allReels : []} />
+
+          <ReelsTvHomeChannels onChip={setChip} />
 
           {loading && (
             <div aria-busy="true" aria-live="polite">
@@ -231,7 +243,7 @@ export default function ReelsTvHome() {
           {data?.live && (
             <>
               {reels.length > 0 && (
-                <section aria-labelledby="rtvh-reels-title">
+                <section id="rtvh-feed" className="rtvh-feed-sec" aria-labelledby="rtvh-reels-title">
                   <div className="rtvh-head">
                     <div>
                       <h2 id="rtvh-reels-title" className="rtvh-head-title">
