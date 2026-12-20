@@ -800,4 +800,5 @@
 
 @media (prefers-reduced-motion: reduce) {
   .collage-carousel-track { scroll-behavior: auto; }
+
 }

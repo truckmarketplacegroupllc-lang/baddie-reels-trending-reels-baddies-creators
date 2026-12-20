@@ -1,0 +1,199 @@
+/* ===========================================================
+   Baddie Reels — global bold editorial layer
+   Loaded last (end of index.css) so it restyles shared chrome
+   and key templates (nav, menu, tabs, auth, plans, pricing,
+   feed hero, creator profile) without touching page logic.
+   =========================================================== */
+:root {
+  --bb-yellow: #ffe11a;
+  --bb-pink: #ff1493;
+  --bb-black: #070608;
+  --bb-panel: #111013;
+  --bb-line: rgba(255, 255, 255, 0.12);
+  --bb-display: "Anton", "Archivo Black", "Poppins", ui-sans-serif, sans-serif;
+  --bb-body: "Archivo", "Poppins", system-ui, sans-serif;
+}
+
+/* ---------- Type ---------- */
+.bb-display,
+.rtv-page h1, .rtv-page h2,
+.rtv-hero-title,
+.bt-landing h1, .bt-landing h2,
+.br-hero h1,
+.ch-name, .ch-display-name,
+.creator-name {
+  font-family: var(--bb-display) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  line-height: 0.95 !important;
+  font-weight: 400 !important;
+}
+.rtv-page-lead, .bt-landing p { font-family: var(--bb-body); }
+.bb-kicker, .bt-kicker, .rtv-eyebrow, .br-hero-eyebrow {
+  font-family: var(--bb-body) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.22em !important;
+  font-weight: 800 !important;
+  color: var(--bb-yellow) !important;
+}
+
+/* ---------- Top nav (BaddieReels TV / BaddieLink headers) ---------- */
+.rtv-brand-word {
+  font-family: var(--bb-display) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  font-weight: 400 !important;
+}
+.rtv-brand-word span, .rtv-brand-word em { color: var(--bb-pink); }
+.rtv-join {
+  background: var(--bb-pink) !important;
+  color: #000 !important;
+  border: 2px solid #000 !important;
+  box-shadow: 3px 3px 0 var(--bb-yellow);
+  font-family: var(--bb-body);
+  font-weight: 800 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.rtv-join:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--bb-yellow); }
+.rtv-nav { background: rgba(7, 6, 8, 0.92) !important; border-bottom: 1px solid var(--bb-line); backdrop-filter: blur(10px); }
+.rtv-nav-link { text-transform: uppercase; font-weight: 700; letter-spacing: 0.06em; font-size: 12px; }
+.rtv-icon-btn, .rtv-menu-btn { border: 2px solid var(--bb-line) !important; }
+
+/* ---------- Menu drawer ---------- */
+.bshell { font-family: var(--bb-body); }
+.bshell-brand { font-family: var(--bb-display); text-transform: uppercase; letter-spacing: 0.01em; }
+.bshell-label { text-transform: uppercase; letter-spacing: 0.18em; font-weight: 800; color: var(--bb-yellow); }
+.bshell-new { background: var(--bb-pink) !important; color: #000 !important; border: 2px solid #000 !important; box-shadow: 3px 3px 0 var(--bb-yellow); }
+.bshell-foot-link { text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em; }
+
+/* ---------- Bottom tabs ---------- */
+.mobile-app-tabs { background: #000 !important; border-top: 1px solid var(--bb-line) !important; }
+.mobile-app-tab { font-family: var(--bb-body); font-weight: 700 !important; text-transform: uppercase; letter-spacing: 0.04em; font-size: 10px !important; }
+.mobile-app-tab-active { color: var(--bb-pink) !important; }
+.mobile-app-tab-active::after {
+  content: ""; position: absolute; left: 50%; top: 0; width: 26px; height: 3px;
+  transform: translateX(-50%); background: var(--bb-yellow); border-radius: 0 0 3px 3px;
+}
+
+/* ---------- Buttons ---------- */
+.rtv-btn, .bt-pill, .bt-outline, .auth-card button[type="submit"], .br-cta {
+  font-family: var(--bb-body) !important;
+  font-weight: 800 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-radius: 999px !important;
+}
+.rtv-btn:not(.rtv-btn-ghost), .bt-pill, .auth-card button[type="submit"], .br-cta-primary {
+  background: var(--bb-pink) !important;
+  background-image: none !important;
+  color: #000 !important;
+  border: 2px solid #000 !important;
+  box-shadow: 3px 3px 0 var(--bb-yellow);
+  text-shadow: none !important;
+}
+.rtv-btn-ghost, .bt-outline {
+  background: transparent !important;
+  color: #fff !important;
+  border: 2px solid #fff !important;
+}
+.rtv-btn:not(.rtv-btn-ghost):hover, .bt-pill:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--bb-yellow); }
+
+/* ---------- Auth (login, register, reset) ---------- */
+.auth-page {
+  background:
+    repeating-linear-gradient(135deg, rgba(255, 20, 147, 0.05) 0 2px, transparent 2px 22px),
+    radial-gradient(closest-side at 50% -10%, rgba(255, 20, 147, 0.25), transparent 70%),
+    var(--bb-black) !important;
+  font-family: var(--bb-body) !important;
+}
+.auth-brand {
+  font-family: var(--bb-display) !important;
+  text-transform: uppercase;
+  font-weight: 400 !important;
+  letter-spacing: 0.01em;
+  color: #fff !important;
+}
+.auth-brand sup { color: var(--bb-yellow); font-size: 0.35em; vertical-align: super; }
+.auth-card {
+  background: var(--bb-panel) !important;
+  color: #fff !important;
+  border: 2px solid #fff !important;
+  border-radius: 18px !important;
+  box-shadow: 7px 7px 0 var(--bb-yellow) !important;
+}
+.auth-title { font-family: var(--bb-display) !important; text-transform: uppercase; font-weight: 400 !important; font-size: 34px; line-height: 0.98; color: #fff; }
+.auth-subtitle { color: rgba(255, 255, 255, 0.7) !important; }
+.auth-badge { background: var(--bb-yellow) !important; color: #000 !important; border-radius: 10px; }
+.auth-card label { color: #fff !important; font-weight: 700; text-transform: uppercase; font-size: 11px; letter-spacing: 0.1em; }
+.auth-card input, .auth-card select {
+  background: #0b0a0d !important;
+  border: 2px solid var(--bb-line) !important;
+  color: #fff !important;
+}
+.auth-card input:focus, .auth-card select:focus { border-color: var(--bb-pink) !important; outline: none; }
+.auth-card input::placeholder { color: rgba(255, 255, 255, 0.35) !important; }
+.auth-card svg.text-muted-foreground { color: rgba(255, 255, 255, 0.5) !important; }
+.auth-footer { color: rgba(255, 255, 255, 0.75) !important; }
+.auth-footer a, .auth-body a { color: var(--bb-pink) !important; font-weight: 700; }
+
+/* ---------- Reels TV plans ---------- */
+.rtv { font-family: var(--bb-body); }
+.rtv-page h1 { font-size: clamp(40px, 11vw, 72px) !important; }
+.rtv-tier-name { font-family: var(--bb-body) !important; text-transform: uppercase; letter-spacing: 0.16em !important; color: var(--bb-yellow); font-weight: 800 !important; font-size: 12px !important; }
+.rtv-tier-price { font-family: var(--bb-display) !important; font-weight: 400 !important; font-size: 46px !important; line-height: 1; }
+.rtv-tier-price small { color: rgba(255, 255, 255, 0.6); font-family: var(--bb-body); }
+.rtv-notice { border: 2px dashed rgba(255, 225, 26, 0.5) !important; background: rgba(255, 225, 26, 0.06) !important; color: #fff !important; border-radius: 14px !important; }
+.rtv-tier-list, .rtv-tiers > * { border-radius: 18px !important; }
+
+/* ---------- Pricing ---------- */
+.bt-landing { font-family: var(--bb-body); }
+.bt-landing h1, .bt-landing h2 { font-weight: 400 !important; }
+.bt-landing h1 em, .bt-landing h1 span { color: var(--bb-pink); }
+.bt-large { min-height: 54px !important; padding: 0 30px !important; }
+
+/* ---------- Feed hero ---------- */
+.br-hero h1 { font-size: clamp(44px, 13vw, 88px) !important; }
+.br-hero h1 em { color: var(--bb-pink); font-style: normal; }
+.br-hero-ctas .br-cta, .br-hero-ctas a:first-child {
+  background: var(--bb-pink) !important; color: #000 !important; border: 2px solid #000 !important;
+  box-shadow: 3px 3px 0 var(--bb-yellow); border-radius: 999px !important; font-weight: 800 !important; text-transform: uppercase;
+}
+.br-hero-eyebrow {
+  background: #000 !important; border: 1px solid var(--bb-line); transform: rotate(-2deg);
+}
+
+/* ---------- Creator profile ---------- */
+.ch-name, .ch-display-name, .creator-name { font-size: clamp(30px, 9vw, 48px) !important; }
+.ch-tab-active, .creator-tab[aria-selected="true"] { border-bottom: 3px solid var(--bb-yellow) !important; color: var(--bb-yellow) !important; }
+
+/* ---------- Section headings across pages ---------- */
+.rtv-section-title, .rtv-section-head h2 {
+  font-family: var(--bb-display) !important;
+  text-transform: uppercase;
+  font-weight: 400 !important;
+  letter-spacing: 0.01em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rtv-join, .rtv-btn, .bt-pill { transition: none !important; }
+}
+
+/* ---------- BaddieLink home nav ---------- */
+.blh-nav-inner .bl-brand, .blh-nav-inner a[href="/"] {
+  font-family: var(--bb-display) !important; text-transform: uppercase; font-weight: 400 !important; letter-spacing: 0.01em;
+}
+.bl-nav-login { text-transform: uppercase; font-weight: 800 !important; letter-spacing: 0.05em; }
+.bl-cta {
+  background: var(--bb-pink) !important; background-image: none !important; color: #000 !important;
+  border: 2px solid #000 !important; box-shadow: 3px 3px 0 var(--bb-yellow); border-radius: 999px !important;
+  font-weight: 800 !important; text-transform: uppercase; letter-spacing: 0.05em; text-shadow: none !important;
+}
+.bl-nav-menu-btn { border: 2px solid var(--bb-line) !important; }
+
+/* ---------- Fixes ---------- */
+.rtv-wrap.rtv-page { padding-inline: 18px !important; }
+.auth-card .border-africa-pink\/20 { border-color: rgba(255, 20, 147, 0.45) !important; background: rgba(255, 20, 147, 0.08) !important; color: #fff !important; }
+.auth-card .text-foreground, .auth-card .text-muted-foreground { color: #fff !important; }
+.auth-card .text-muted-foreground { color: rgba(255, 255, 255, 0.65) !important; }
+.br-hero h1 em { color: var(--bb-yellow) !important; -webkit-text-fill-color: var(--bb-yellow); }
