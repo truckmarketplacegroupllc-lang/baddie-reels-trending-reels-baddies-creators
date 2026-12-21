@@ -15,6 +15,7 @@ import ReelsEmpty from "@/components/reels/branded/ReelsEmpty";
 import "@/components/vibes/feed/VibesFeed.css";
 import "@/components/reels/branded/reels-brand.css";
 import "@/components/reels/branded/reels-mobile.css";
+import "@/components/reels/branded/reels-tiktok.css";
 
 const prefersReduced = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -132,7 +133,7 @@ export default function BaddieReels() {
   );
 
   return (
-    <main className="br-shell">
+    <main className={hasFeed ? "br-shell br-immersive" : "br-shell"}>
       <ReelsBrandHeader
         tab={tab}
         onTab={setTab}
@@ -151,7 +152,7 @@ export default function BaddieReels() {
       <div className="br-stage">
         {hasFeed ? (
           <ReelsSnapFeed
-            hero={hero}
+            hero={null}
             items={items}
             user={user}
             onAction={onAction}

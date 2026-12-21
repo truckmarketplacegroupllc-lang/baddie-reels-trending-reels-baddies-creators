@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Bookmark, Check, Heart, Loader2, MessageCircle, MoreHorizontal, Plus, Share2, UserRound } from "lucide-react";
 import { Image } from "@/components/ui/image";
@@ -14,11 +14,14 @@ const compact = (value) => {
   return new Intl.NumberFormat("en", { notation: "compact", maximumFractionDigits: 1 }).format(number);
 };
 
-export default function ReelsRail({ vibe, user, active, onAction }) {
+export default function ReelsRail({ vibe, user, active, onAction, onLikeApi }) {
   const creator = vibe.creator || {};
   const follow = useVibeFollow(creator.profile_id, user, active, "/reels");
   const save = useVibeSave(vibe.id, user, active);
   const like = useVibeLike(vibe.id, user, active);
+  // The card owns the double-tap gesture; it calls this same like state so
+  // the heart and count stay in sync between the video and the rail.
+  useEffect(() => { onLikeApi?.(like); }, [like.liked, like.busy, like.count, onLikeApi]);
   const profilePath = creator.username ? `/${encodeURIComponent(creator.username)}` : null;
   const likeLabel = compact(like.count);
   const saveLabel = compact(save.count);
@@ -65,7 +68,7 @@ export default function ReelsRail({ vibe, user, active, onAction }) {
 
       <button type="button" onClick={() => onAction("comments", vibe)} className="br-rail-btn" aria-label="Comments">
         <MessageCircle size={22} aria-hidden="true" />
-        <span>Comments</span>
+        
       </button>
 
       <button
@@ -82,12 +85,12 @@ export default function ReelsRail({ vibe, user, active, onAction }) {
 
       <button type="button" onClick={() => onAction("share", vibe)} className="br-rail-btn" aria-label="Share reel">
         <Share2 size={21} aria-hidden="true" />
-        <span>Share</span>
+        
       </button>
 
       <button type="button" onClick={() => onAction("more", vibe)} className="br-rail-btn" aria-label="More options for this reel" aria-haspopup="dialog">
         <MoreHorizontal size={21} aria-hidden="true" />
-        <span>More</span>
+        
       </button>
     </aside>
   );

@@ -1,6 +1,6 @@
-import React, { useRef } from "react";
+import React, { useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Lock, MapPin, Play, Sparkles } from "lucide-react";
+import { Heart, Lock, MapPin, Pause, Play, Sparkles } from "lucide-react";
 import { Image } from "@/components/ui/image";
 import { reelCall, reelDeviceType, reelMediaState, reelPlayback, reelThumbnailUrl, reelViewerSession, reelViewLabel } from "@/lib/reels";
 import MuxFeedVideo from "@/components/vibes/feed/MuxFeedVideo";
@@ -13,6 +13,30 @@ const AUDIENCE_LABEL = { public: "Public", followers: "Followers only", vip: "VI
 
 export default function ReelsFeedItem({ vibe, index, active, user, onAction, onSearchTag }) {
   const recorded = useRef(false);
+  // TikTok-style gestures: one tap pauses/resumes, a quick double tap likes
+  // with a heart burst. The like hook is shared with the rail so the heart
+  // state stays in sync in both places.
+  const likeRef = useRef(null);
+  const [paused, setPaused] = useState(false);
+  const [burst, setBurst] = useState(0);
+  const tapTimer = useRef(null);
+  const lastTap = useRef(0);
+  const onMediaTap = () => {
+    const now = Date.now();
+    if (now - lastTap.current < 300) {
+      clearTimeout(tapTimer.current);
+      tapTimer.current = null;
+      lastTap.current = 0;
+      const api = likeRef.current;
+      if (api && !api.liked && !api.busy) api.toggle();
+      setBurst((n) => n + 1);
+      recordTap();
+      return;
+    }
+    lastTap.current = now;
+    clearTimeout(tapTimer.current);
+    tapTimer.current = setTimeout(() => setPaused((value) => value ? false : true), 260);
+  };
   const creator = vibe.creator || {};
   const playback = reelPlayback(vibe);
   const mediaState = reelMediaState(vibe);
@@ -54,9 +78,9 @@ export default function ReelsFeedItem({ vibe, index, active, user, onAction, onS
 
         {!vibe.access && (
           playback.kind === "mux" && active
-            ? <MuxFeedVideo playbackId={playback.playback_id} playing={active} onInteract={recordTap} />
+            ? <MuxFeedVideo playbackId={playback.playback_id} playing={active && !paused} onInteract={recordTap} />
             : playback.kind === "file" && active
-              ? <Html5VibeVideo src={playback.file_url} playing={active} onInteract={recordTap} />
+              ? <Html5VibeVideo src={playback.file_url} playing={active && !paused} onInteract={recordTap} />
               : playback.kind === "embed"
                 ? (
                   <button type="button" className="br-play-surface" onClick={openWatch} aria-label="Play this Baddie Reel">
@@ -90,6 +114,23 @@ export default function ReelsFeedItem({ vibe, index, active, user, onAction, onS
         )}
 
         <div className="br-scrim" />
+
+        {!vibe.access && playback.kind !== "embed" && (
+          <button
+            type="button"
+            className="br-tap-layer"
+            onClick={onMediaTap}
+            aria-label={paused ? "Play this reel" : "Pause this reel. Double tap to like."}
+          />
+        )}
+        {paused && !vibe.access && (
+          <span className="br-paused" aria-hidden="true"><Pause size={30} className="fill-current" /></span>
+        )}
+        {burst > 0 && (
+          <span key={burst} className="br-burst" aria-hidden="true">
+            <Heart size={96} className="fill-current" />
+          </span>
+        )}
       </div>
 
       <div className="br-meta">
@@ -114,15 +155,9 @@ export default function ReelsFeedItem({ vibe, index, active, user, onAction, onS
         {caption && <p className="br-caption">{renderCaption(caption)}</p>}
         {viewLabel && <p className="br-views">{viewLabel}</p>}
 
-        {profilePath && (
-          <div className="br-links">
-            <Link to={profilePath} className="br-link">BaddiePage + AI</Link>
-            <button type="button" className="br-link" onClick={() => onAction("more", vibe)}>Creator &amp; reel options</button>
-          </div>
-        )}
       </div>
 
-      <ReelsRail vibe={vibe} user={user} active={active} onAction={onAction} />
+      <ReelsRail vibe={vibe} user={user} active={active} onAction={onAction} onLikeApi={(api) => { likeRef.current = api; }} />
     </article>
   );
 }
