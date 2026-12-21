@@ -8,12 +8,15 @@ import { reelCall } from "@/lib/reels";
 import { canonicalFor } from "@/lib/canonical";
 import ReelsTvPlayer from "@/components/reelstv/ReelsTvPlayer";
 import ReelsTvHomeTopBar from "@/components/reelstv/home/ReelsTvHomeTopBar";
-import ReelsTvHomeHero from "@/components/reelstv/home/ReelsTvHomeHero";
-import ReelsTvHomeHeroVisual from "@/components/reelstv/home/ReelsTvHomeHeroVisual";
-import ReelsTvHomePillars from "@/components/reelstv/home/ReelsTvHomePillars";
 import ReelsTvHomeDiscovery from "@/components/reelstv/home/ReelsTvHomeDiscovery";
-import ReelsTvHomeFooterCta from "@/components/reelstv/home/ReelsTvHomeFooterCta";
-import ReelsTvHomeTicker from "@/components/reelstv/home/ReelsTvHomeTicker";
+import PremiumHero from "@/components/premium/PremiumHero";
+import {
+  PremiumMarquee,
+  PremiumPillars,
+  PremiumTiers,
+  PremiumStory,
+  PremiumClosing,
+} from "@/components/premium/PremiumSections";
 import ReelsTvHomeChannels from "@/components/reelstv/home/ReelsTvHomeChannels";
 import { chipLabel } from "@/components/reelstv/home/ReelsTvHomeChips";
 import ReelsTvReelGrid from "@/components/reelstv/home/ReelsTvReelGrid";
@@ -22,7 +25,7 @@ import ReelsTvAboutSection from "@/components/reelstv/home/ReelsTvAboutSection";
 import ReelsTvHomeBottomNav from "@/components/reelstv/home/ReelsTvHomeBottomNav";
 import "@/components/reelstv/reelstv.css";
 import "@/components/reelstv/home/reelstv-home.css";
-import "@/components/reelstv/home/reelstv-home-bold.css";
+import "@/premium/premium.css";
 
 const TITLE = "BaddieReels.tv | Where All The Baddies At";
 const DESCRIPTION =
@@ -192,22 +195,16 @@ export default function ReelsTvHome() {
         />
 
         <main className="rtvh-main">
-          <div className={defaultView ? "rtvh-hero-grid" : "rtvh-hero-grid rtvh-hero-grid-solo"}>
-            <ReelsTvHomeHero
-              signedIn={!!user}
-              reels={data?.live ? allReels.length : 0}
-              creators={data?.live ? roster.length : 0}
-              live={data ? data.live !== false : false}
-            />
-            {defaultView && (
-              <ReelsTvHomeHeroVisual
-                reel={featuredReel}
-                onOpen={(reel) => openPlayer(reel, allReels)}
-              />
-            )}
-          </div>
+          <PremiumHero
+            signedIn={!!user}
+            reels={data?.live ? allReels.length : 0}
+            creators={data?.live ? roster.length : 0}
+            live={data ? data.live !== false : false}
+            featured={featuredReel}
+            onOpen={(reel) => openPlayer(reel, allReels)}
+          />
 
-          <ReelsTvHomeTicker reels={data?.live ? allReels : []} />
+          <PremiumMarquee />
 
           <ReelsTvHomeChannels onChip={setChip} />
 
@@ -289,9 +286,11 @@ export default function ReelsTvHome() {
             </>
           )}
 
-          <ReelsTvHomePillars signedIn={!!user} />
+          <PremiumTiers />
+          <PremiumStory />
+          <PremiumPillars />
           <ReelsTvAboutSection />
-          <ReelsTvHomeFooterCta signedIn={!!user} />
+          <PremiumClosing signedIn={!!user} />
         </main>
 
         <footer className="rtvh-foot">

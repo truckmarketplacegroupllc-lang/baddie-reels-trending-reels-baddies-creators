@@ -120,7 +120,7 @@ export default function ReelsTvPlans() {
   });
 
   return (
-    <div className="rtv">
+    <div className="rtv rtv-light">
       <ReelsTvNav />
       <main className="rtv-wrap rtv-page">
         <h1>Memberships</h1>
