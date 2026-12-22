@@ -21,6 +21,7 @@ import BaddieShell from '@/components/reelstv/shell/BaddieShell';
 import { BaddieMenuProvider, BaddieMenuFloatingTrigger } from '@/components/reelstv/shell/BaddieMenuContext';
 import { isTruckerHost } from '@/lib/truckerHost';
 import { isBaddieLinkHost } from '@/lib/baddielinkHost';
+import ProductLanding, { landingForHost, isProductLandingHost } from '@/premium/ProductLanding';
 import ReservedHandleGuard from '@/components/reelstv/ReservedHandleGuard';
 
 const Home = React.lazy(() => import('@/pages/Home'));
@@ -115,7 +116,8 @@ const TipThankYou = React.lazy(() => import('@/pages/TipThankYou'));
 // Add page imports here
 
 const AuthenticatedApp = () => {
-  const { isLoadingAuth, isLoadingPublicSettings } = useAuth();
+  const { isLoadingAuth, isLoadingPublicSettings, isAuthenticated } = useAuth();
+  const signedIn = Boolean(isAuthenticated);
   const location = useLocation();
   useDomainBranding();
   useUtilityRouteSeo();
@@ -147,7 +149,7 @@ const AuthenticatedApp = () => {
       {/* baddielink.me is BaddieLink's own front door, so its root is the
           link-in-bio homepage. BaddieTrucker's domain keeps its own home, and
           every other host keeps the BaddieReels front door. */}
-      <Route path="/" element={isBaddieLinkHost() ? <Home /> : isTruckerHost() ? <BaddieTrucker /> : <ReelsTvHome />} />
+      <Route path="/" element={isBaddieLinkHost() ? <Home /> : landingForHost() ? <ProductLanding config={landingForHost()} signedIn={signedIn} /> : isTruckerHost() ? <BaddieTrucker /> : <ReelsTvHome />} />
       {/* /Home (any casing) opens that same homepage, never a creator named @Home. */}
       <Route path="/home" element={isBaddieLinkHost() ? <Home /> : isTruckerHost() ? <Navigate to="/" replace /> : <ReelsTvHome />} />
       {/* BaddieReels is the front door on every host; the BaddieLink homepage
@@ -264,9 +266,9 @@ function App() {
           <BaddieMenuProvider>
             <AuthenticatedApp />
             <BaddieShell />
-            {!isBaddieLinkHost() && <BaddieMenuFloatingTrigger />}
+            {!isBaddieLinkHost() && !isProductLandingHost() && <BaddieMenuFloatingTrigger />}
             <MobileAppEnhancements />
-            {!isBaddieLinkHost() && <FeedPageChrome><JosylnLauncher /></FeedPageChrome>}
+            {!isBaddieLinkHost() && !isProductLandingHost() && <FeedPageChrome><JosylnLauncher /></FeedPageChrome>}
           </BaddieMenuProvider>
         </Router>
         <Toaster />
