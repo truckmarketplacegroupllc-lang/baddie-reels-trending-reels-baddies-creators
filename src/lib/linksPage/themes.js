@@ -10,12 +10,14 @@ export const PALETTES = {
   sage: { label: "Sage", surface: "#f2f5ef", accent: "#3f6b52", text: "#12201a", muted: "#5c6b62", card: "#ffffff", border: "rgba(18,32,26,0.09)", dark: false },
   lilac: { label: "Lilac", accent: "#7c3aed", surface: "#f7f4fd", text: "#1a1426", muted: "#665e78", card: "#ffffff", border: "rgba(26,20,38,0.08)", dark: false },
   slate: { label: "Slate", accent: "#38bdf8", surface: "#0f172a", text: "#f1f5f9", muted: "rgba(241,245,249,0.62)", card: "rgba(255,255,255,0.06)", border: "rgba(255,255,255,0.12)", dark: true },
+  maison: { label: "Maison", accent: "#b08d4a", surface: "#f7f1ea", text: "#1c1512", muted: "#6f625a", card: "#fffdfb", border: "rgba(28,21,18,0.10)", dark: false },
   rose: { label: "Rose", accent: "#e11d48", surface: "#fff1f4", text: "#1c0a10", muted: "#7a5560", card: "#ffffff", border: "rgba(28,10,16,0.08)", dark: false },
 };
 
 export const PALETTE_KEYS = Object.keys(PALETTES);
 
 export const FONT_PAIRS = {
+  maison: { label: "Maison", heading: "'Bodoni Moda', Georgia, serif", body: "'Manrope', system-ui, sans-serif" },
   modern: { label: "Modern", heading: "'Poppins', sans-serif", body: "'Inter', sans-serif" },
   editorial: { label: "Editorial", heading: "'Playfair Display', serif", body: "'Inter', sans-serif" },
   classic: { label: "Classic", heading: "'DM Serif Display', serif", body: "ui-sans-serif, system-ui, sans-serif" },
@@ -53,14 +55,14 @@ export const GRADIENTS = [
 
 export const DEFAULT_SETTINGS = {
   language: "en",
-  palette: "noir",
-  font_pair: "modern",
+  palette: "maison",
+  font_pair: "maison",
   button_shape: "rounded",
   layout: "stack",
   accent: "",
   background_type: "gradient",
   background_color: "#08080a",
-  background_gradient: GRADIENTS[0],
+  background_gradient: GRADIENTS[3],
   background_url: "",
   hero_url: "",
   hero_type: "image",
@@ -82,12 +84,14 @@ export function pickDesign(source) {
 // A profile that has never opened the studio still gets a sensible page:
 // its saved profile colour becomes the accent.
 export function resolveTheme(settings, profile) {
-  const palette = PALETTES[settings?.palette] || PALETTES.noir;
-  const accent = settings?.accent || profile?.theme_color || palette.accent;
+  const paletteKey = settings?.palette && PALETTES[settings.palette] ? settings.palette : "maison";
+  const palette = PALETTES[paletteKey];
+  const accent = settings?.accent || (paletteKey === "maison" ? "" : profile?.theme_color) || palette.accent;
   return {
     ...palette,
+    key: paletteKey,
     accent,
-    fonts: FONT_PAIRS[settings?.font_pair] || FONT_PAIRS.modern,
+    fonts: FONT_PAIRS[settings?.font_pair] || FONT_PAIRS.maison,
     radius: (BUTTON_SHAPES[settings?.button_shape] || BUTTON_SHAPES.rounded),
   };
 }
@@ -96,5 +100,5 @@ export function backgroundStyle(settings, theme) {
   const type = settings?.background_type || "gradient";
   if (type === "solid") return { background: settings?.background_color || theme.surface };
   if (type === "photo" && settings?.background_url) return { background: theme.surface };
-  return { background: settings?.background_gradient || GRADIENTS[0] };
+  return { background: settings?.background_gradient || GRADIENTS[3] };
 }

@@ -36,7 +36,7 @@ export default function LinksPageView({ profile, links = [], settings, onOpen, o
 
   return (
     <div
-      className="lp"
+      className={theme.key === "maison" ? "lp lp-maison" : "lp"}
       style={{
         ...bg,
         color: theme.text,
