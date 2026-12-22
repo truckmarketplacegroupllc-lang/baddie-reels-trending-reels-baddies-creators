@@ -264,9 +264,9 @@ function App() {
           <BaddieMenuProvider>
             <AuthenticatedApp />
             <BaddieShell />
-            <BaddieMenuFloatingTrigger />
+            {!isBaddieLinkHost() && <BaddieMenuFloatingTrigger />}
             <MobileAppEnhancements />
-            <FeedPageChrome><JosylnLauncher /></FeedPageChrome>
+            {!isBaddieLinkHost() && <FeedPageChrome><JosylnLauncher /></FeedPageChrome>}
           </BaddieMenuProvider>
         </Router>
         <Toaster />

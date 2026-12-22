@@ -5,6 +5,7 @@ import MobileBottomTabs from "@/components/mobile/MobileBottomTabs";
 import MobileSelectDrawer from "@/components/mobile/MobileSelectDrawer";
 import MobilePullRefresh from "@/components/mobile/MobilePullRefresh";
 import { rememberTab } from "@/lib/tabStacks";
+import { isBaddieLinkHost } from "@/lib/baddielinkHost";
 import "@/components/mobile/mobile-app.css";
 import "@/components/mobile/mobile-phone.css";
 import "@/components/mobile/mobile-readiness.css";
@@ -21,7 +22,8 @@ export default function MobileAppEnhancements() {
   useEffect(() => {
     rememberTab(pathname);
   }, [pathname]);
-  if (!mobile) return null;
+  // The link-in-bio front door (baddielink.me) is a public landing page: no app chrome.
+  if (!mobile || isBaddieLinkHost()) return null;
   return <>
     <MobileBottomTabs />
     {phone && <MobileSelectDrawer key={pathname} />}
